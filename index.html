@@ -1,0 +1,1858 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARBTUR — Пересадка волос в Дагестане</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0d47a1;
+            --dark-blue: #0a1929;
+            --accent-blue: #1565c0;
+            --light-blue: #1e88e5;
+            --green: #2e7d32;
+            --light-green: #43a047;
+            --white: #ffffff;
+            --gray: #f5f7fa;
+            --text-dark: #1a1a2e;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ========== INTRO ANIMATION ========== */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-blue);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .intro-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #0d47a1 0%, #0a1929 70%);
+        }
+
+        .intro-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: floatParticle 4s ease-in-out infinite;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { opacity: 0; transform: translateY(0) scale(0); }
+            50% { opacity: 1; transform: translateY(-100px) scale(1); }
+        }
+
+        .intro-light {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(30, 136, 229, 0.3) 0%, transparent 70%);
+            animation: lightPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes lightPulse {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .intro-logo-container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .intro-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 12px;
+            opacity: 0;
+            transform: scale(0.5);
+            animation: logoReveal 1.5s ease-out 0.5s forwards;
+            text-shadow: 0 0 40px rgba(30, 136, 229, 0.8), 0 0 80px rgba(30, 136, 229, 0.4);
+        }
+
+        @keyframes logoReveal {
+            0% { opacity: 0; transform: scale(0.5); letter-spacing: 30px; }
+            100% { opacity: 1; transform: scale(1); letter-spacing: 12px; }
+        }
+
+        .intro-arrow {
+            position: absolute;
+            top: -20px;
+            right: -60px;
+            width: 50px;
+            height: 50px;
+            opacity: 0;
+            animation: arrowReveal 1s ease-out 1.5s forwards;
+        }
+
+        .intro-arrow svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        @keyframes arrowReveal {
+            0% { opacity: 0; transform: translate(20px, -20px) rotate(-45deg); }
+            100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .intro-line {
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--light-green), var(--light-blue));
+            animation: lineExpand 1s ease-out 2s forwards;
+        }
+
+        @keyframes lineExpand {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .intro-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 8px;
+            margin-top: 30px;
+            opacity: 0;
+            animation: subtitleReveal 1s ease-out 2.5s forwards;
+            text-transform: uppercase;
+        }
+
+        @keyframes subtitleReveal {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-loader {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .intro-loader-bar {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-green), var(--light-blue), var(--white));
+            animation: loaderFill 3.5s ease-out 0.5s forwards;
+            border-radius: 2px;
+        }
+
+        @keyframes loaderFill {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .intro-sweep {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: sweep 2s ease-in-out 1s;
+        }
+
+        @keyframes sweep {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* ========== MAIN SITE ========== */
+        #main-site {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #main-site.visible {
+            opacity: 1;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .nav-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .nav-header.scrolled {
+            background: rgba(10, 25, 41, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 40px;
+        }
+
+        .nav-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            letter-spacing: 4px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .nav-logo .arrow-icon {
+            display: inline-block;
+            margin-left: 5px;
+            color: var(--light-green);
+        }
+
+        .burger-menu {
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .burger-menu span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: var(--white);
+            margin-bottom: 6px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .burger-menu.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .burger-menu.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-menu.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* ========== SIDE MENU ========== */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 500px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            z-index: 999;
+            transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            padding: 100px 60px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .side-menu.open {
+            right: 0;
+        }
+
+        .side-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .side-menu-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .menu-items {
+            list-style: none;
+        }
+
+        .menu-items li {
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.4s ease;
+        }
+
+        .side-menu.open .menu-items li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .side-menu.open .menu-items li:nth-child(1) { transition-delay: 0.2s; }
+        .side-menu.open .menu-items li:nth-child(2) { transition-delay: 0.3s; }
+        .side-menu.open .menu-items li:nth-child(3) { transition-delay: 0.4s; }
+        .side-menu.open .menu-items li:nth-child(4) { transition-delay: 0.5s; }
+
+        .menu-items a {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .menu-items a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--light-green);
+            transition: width 0.3s ease;
+        }
+
+        .menu-items a:hover::after {
+            width: 100%;
+        }
+
+        .menu-items a:hover {
+            color: var(--light-green);
+        }
+
+        .menu-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .lang-btn {
+            padding: 10px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            background: transparent;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .lang-btn.active {
+            background: var(--light-green);
+            border-color: var(--light-green);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--light-green);
+        }
+
+        .menu-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .menu-social a:hover {
+            background: var(--light-green);
+            border-color: var(--light-green);
+            transform: translateY(-3px);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://image.qwenlm.ai/public_source/36d3a821-b05f-49be-83d3-bf2e739f2d76/173755827-5cb7-4b40-8e4f-a116e7467ed4.png') center/cover no-repeat;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(10, 25, 41, 0.85) 0%, rgba(13, 71, 161, 0.7) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 7rem;
+            font-weight: 900;
+            color: var(--white);
+            letter-spacing: 20px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 60px rgba(30, 136, 229, 0.5);
+            animation: heroTitleIn 1.5s ease-out;
+        }
+
+        @keyframes heroTitleIn {
+            0% { opacity: 0; transform: translateY(50px); letter-spacing: 40px; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 20px; }
+        }
+
+        .hero-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.9);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            animation: heroSubIn 1.5s ease-out 0.3s both;
+        }
+
+        @keyframes heroSubIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, var(--light-green), var(--green));
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            animation: heroBtnIn 1.5s ease-out 0.6s both;
+            box-shadow: 0 10px 40px rgba(46, 125, 50, 0.4);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(46, 125, 50, 0.6);
+        }
+
+        @keyframes heroBtnIn {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+
+        .hero-scroll svg {
+            width: 30px;
+            height: 30px;
+            stroke: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ========== SECTIONS COMMON ========== */
+        section {
+            padding: 100px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--light-green);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .section-line {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--light-green), var(--light-blue));
+            margin: 0 auto;
+            border-radius: 3px;
+        }
+
+        /* ========== SERVICES ========== */
+        .services {
+            background: var(--gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--light-green), var(--light-blue));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(13, 71, 161, 0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-icon svg {
+            width: 40px;
+            height: 40px;
+            fill: var(--white);
+        }
+
+        .service-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .service-price {
+            margin-top: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--light-green);
+        }
+
+        /* ========== BEFORE/AFTER ========== */
+        .before-after {
+            background: var(--white);
+        }
+
+        .ba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ba-card {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .ba-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .ba-images {
+            display: flex;
+            position: relative;
+        }
+
+        .ba-img {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ba-img img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .ba-label {
+            position: absolute;
+            top: 15px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .ba-label.before {
+            left: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--primary-blue);
+        }
+
+        .ba-label.after {
+            right: 15px;
+            background: var(--light-green);
+            color: var(--white);
+        }
+
+        .ba-divider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: var(--white);
+            transform: translateX(-50%);
+        }
+
+        .ba-info {
+            padding: 20px;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .ba-info h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .ba-info p {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* ========== REVIEWS ========== */
+        .reviews {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+            color: var(--white);
+        }
+
+        .reviews .section-title {
+            color: var(--white);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--light-green), var(--light-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .review-name {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 3px;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            background: var(--white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: var(--gray);
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ========== BOOKING ========== */
+        .booking {
+            background: var(--gray);
+        }
+
+        .booking-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .booking-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .booking-service-btn {
+            padding: 20px;
+            background: var(--white);
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .booking-service-btn:hover,
+        .booking-service-btn.selected {
+            border-color: var(--light-green);
+            background: rgba(46, 125, 50, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .booking-service-btn .svc-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .booking-service-btn .svc-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--white);
+        }
+
+        .booking-service-btn .svc-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        .booking-form {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--light-green);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--light-green), var(--green));
+            color: var(--white);
+            border: none;
+            border-radius: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(46, 125, 50, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(46, 125, 50, 0.4);
+        }
+
+        /* ========== CONTACTS ========== */
+        .contacts {
+            background: var(--white);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--gray);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--white);
+        }
+
+        .contact-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-blue);
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .contact-card a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* ========== FLOATING BUTTONS ========== */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .float-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .float-btn.whatsapp {
+            background: #25d366;
+        }
+
+        .float-btn.telegram {
+            background: #0088cc;
+        }
+
+        .float-btn svg {
+            width: 28px;
+            height: 28px;
+            fill: var(--white);
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--dark-blue);
+            padding: 30px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--light-green), var(--light-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-brand-text {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+        }
+
+        .footer-brand-text a {
+            color: var(--light-green);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-brand-text a:hover {
+            color: var(--white);
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* ========== SUCCESS MODAL ========== */
+        .success-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            max-width: 450px;
+            animation: modalIn 0.5s ease;
+        }
+
+        @keyframes modalIn {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--light-green), var(--green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+        }
+
+        .success-content h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 15px;
+        }
+
+        .success-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .success-close {
+            padding: 12px 40px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-close:hover {
+            background: var(--accent-blue);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3.5rem;
+                letter-spacing: 10px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .side-menu {
+                max-width: 100%;
+                padding: 100px 30px 40px;
+            }
+
+            .menu-items a {
+                font-size: 1.5rem;
+            }
+
+            section {
+                padding: 60px 20px;
+            }
+
+            .intro-logo {
+                font-size: 2.5rem;
+                letter-spacing: 6px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        /* ========== ANIMATIONS ON SCROLL ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INTRO ANIMATION -->
+    <div id="intro-overlay">
+        <div class="intro-bg"></div>
+        <div class="intro-light"></div>
+        <div class="intro-sweep"></div>
+        <div class="intro-particles" id="particles"></div>
+        
+        <div class="intro-logo-container">
+            <div style="position: relative; display: inline-block;">
+                <div class="intro-logo">DARBTUR</div>
+                <div class="intro-arrow">
+                    <svg viewBox="0 0 50 50" fill="none">
+                        <path d="M5 25 C15 10, 35 10, 45 25 C35 40, 15 40, 5 25" stroke="#43a047" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <path d="M38 18 L45 25 L38 32" stroke="#43a047" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="intro-line"></div>
+            </div>
+            <div class="intro-subtitle" data-lang-ru="Пересадка волос в Дагестане" data-lang-en="Hair Transplant in Dagestan">Пересадка волос в Дагестане</div>
+        </div>
+
+        <div class="intro-loader">
+            <div class="intro-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- MAIN SITE -->
+    <div id="main-site">
+        <!-- NAVIGATION -->
+        <nav class="nav-header" id="navHeader">
+            <a href="#" class="nav-logo">DARBTUR<span class="arrow-icon">↩</span></a>
+            <div class="burger-menu" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+
+        <!-- SIDE MENU -->
+        <div class="side-menu-overlay" id="menuOverlay"></div>
+        <div class="side-menu" id="sideMenu">
+            <ul class="menu-items">
+                <li><a href="#services" data-lang-ru="Услуги" data-lang-en="Services">Услуги</a></li>
+                <li><a href="#reviews" data-lang-ru="Отзывы" data-lang-en="Reviews">Отзывы</a></li>
+                <li><a href="#contacts" data-lang-ru="Контакты" data-lang-en="Contacts">Контакты</a></li>
+                <li><a href="#about" data-lang-ru="О нас" data-lang-en="About Us">О нас</a></li>
+            </ul>
+            <div class="menu-bottom">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <div class="menu-social">
+                    <a href="https://wa.me/79380008855" target="_blank" title="WhatsApp">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </a>
+                    <a href="https://t.me/darbtur_dag" target="_blank" title="Telegram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">DARBTUR</h1>
+                <p class="hero-subtitle" data-lang-ru="Пересадка волос в Дагестане" data-lang-en="Hair Transplant in Dagestan">Пересадка волос в Дагестане</p>
+                <a href="#booking" class="hero-cta" data-lang-ru="Записаться" data-lang-en="Book Now">Записаться</a>
+            </div>
+            <div class="hero-scroll">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round">
+                    <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Наши услуги" data-lang-en="Our Services">Наши услуги</div>
+                <h2 class="section-title" data-lang-ru="Профессиональный подход" data-lang-en="Professional Approach">Профессиональный подход</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h3>Sapphire FUE</h3>
+                    <p data-lang-ru="Пересадка волос сапфировыми иглами. Минимальная травматичность, быстрое восстановление, естественный результат." data-lang-en="Hair transplant with sapphire blades. Minimal trauma, fast recovery, natural results.">Пересадка волос сапфировыми иглами. Минимальная травматичность, быстрое восстановление, естественный результат.</p>
+                    <div class="service-price" data-lang-ru="от 80 000 ₽" data-lang-en="from 80,000 ₽">от 80 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3>DHI Метод</h3>
+                    <p data-lang-ru="Прямая имплантация волос без предварительного создания каналов. Высокая плотность и точность." data-lang-en="Direct Hair Implantation without pre-made channels. High density and precision.">Прямая имплантация волос без предварительного создания каналов. Высокая плотность и точность.</p>
+                    <div class="service-price" data-lang-ru="от 100 000 ₽" data-lang-en="from 100,000 ₽">от 100 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+                    </div>
+                    <h3>PRP-терапия</h3>
+                    <p data-lang-ru="Плазмотерапия для укрепления и стимуляции роста волос. Используется собственная плазма крови пациента." data-lang-en="Plasma therapy for hair strengthening and growth stimulation. Uses patient's own blood plasma.">Плазмотерапия для укрепления и стимуляции роста волос. Используется собственная плазма крови пациента.</p>
+                    <div class="service-price" data-lang-ru="от 5 000 ₽" data-lang-en="from 5,000 ₽">от 5 000 ₽</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+                    </div>
+                    <h3>Шампуни и уход</h3>
+                    <p data-lang-ru="Профессиональные средства для ухода за волосами до и после пересадки. Индивидуальный подбор." data-lang-en="Professional hair care products before and after transplant. Individual selection.">Профессиональные средства для ухода за волосами до и после пересадки. Индивидуальный подбор.</p>
+                    <div class="service-price" data-lang-ru="от 2 000 ₽" data-lang-en="from 2,000 ₽">от 2 000 ₽</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEFORE/AFTER -->
+        <section class="before-after" id="results">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Результаты" data-lang-en="Results">Результаты</div>
+                <h2 class="section-title" data-lang-ru="До и после" data-lang-en="Before & After">До и после</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="ba-grid">
+                <div class="ba-card fade-in">
+                    <div class="ba-images">
+                        <div class="ba-img">
+                            <img src="https://image.qwenlm.ai/public_source/36d3a821-b05f-49be-83d3-bf2e739f2d76/146c4d0e1-d659-435b-8ca3-4acb563c0175.png" alt="До">
+                            <span class="ba-label before" data-lang-ru="До" data-lang-en="Before">До</span>
+                        </div>
+                        <div class="ba-img">
+                            <img src="https://image.qwenlm.ai/public_source/36d3a821-b05f-49be-83d3-bf2e739f2d76/16636da86-33df-4451-b8b1-75d0d3e4793e.png" alt="После">
+                            <span class="ba-label after" data-lang-ru="После" data-lang-en="After">После</span>
+                        </div>
+                        <div class="ba-divider"></div>
+                    </div>
+                    <div class="ba-info">
+                        <h4 data-lang-ru="Пересадка FUE — 3500 графтов" data-lang-en="FUE Transplant — 3500 grafts">Пересадка FUE — 3500 графтов</h4>
+                        <p data-lang-ru="Результат через 12 месяцев" data-lang-en="Result after 12 months">Результат через 12 месяцев</p>
+                    </div>
+                </div>
+                <div class="ba-card fade-in">
+                    <div class="ba-images">
+                        <div class="ba-img">
+                            <img src="https://image.qwenlm.ai/public_source/36d3a821-b05f-49be-83d3-bf2e739f2d76/1605baea8-0194-4021-b489-1009615990a5.png" alt="Процедура" style="object-position: top;">
+                            <span class="ba-label before" data-lang-ru="Процесс" data-lang-en="Process">Процесс</span>
+                        </div>
+                        <div class="ba-img">
+                            <img src="https://image.qwenlm.ai/public_source/36d3a821-b05f-49be-83d3-bf2e739f2d76/16673011d-6e02-4446-a1d0-f202aed63d9f.png" alt="Результат">
+                            <span class="ba-label after" data-lang-ru="Результат" data-lang-en="Result">Результат</span>
+                        </div>
+                        <div class="ba-divider"></div>
+                    </div>
+                    <div class="ba-info">
+                        <h4 data-lang-ru="DHI пересадка — 4000 графтов" data-lang-en="DHI Transplant — 4000 grafts">DHI пересадка — 4000 графтов</h4>
+                        <p data-lang-ru="Результат через 10 месяцев" data-lang-en="Result after 10 months">Результат через 10 месяцев</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="reviews" id="reviews">
+            <div class="section-header fade-in">
+                <div class="section-label" style="color: var(--light-green);" data-lang-ru="Отзывы клиентов" data-lang-en="Client Reviews">Отзывы клиентов</div>
+                <h2 class="section-title" data-lang-ru="Что говорят наши пациенты" data-lang-en="What Our Patients Say">Что говорят наши пациенты</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text" data-lang-ru="«Превосходный результат! Врачи настоящие профессионалы. Пересадка прошла легко, восстановление было быстрым. Рекомендую всем!»" data-lang-en="&quot;Excellent result! The doctors are true professionals. The transplant was easy, recovery was fast. I recommend to everyone!&quot;">«Превосходный результат! Врачи настоящие профессионалы. Пересадка прошла легко, восстановление было быстрым. Рекомендую всем!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">М</div>
+                        <div>
+                            <div class="review-name" data-lang-ru="Магомед А." data-lang-en="Magomed A.">Магомед А.</div>
+                            <div class="review-date" data-lang-ru="Январь 2026" data-lang-en="January 2026">Январь 2026</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text" data-lang-ru="«Делал PRP-терапию курсом из 5 процедур. Волосы стали заметно гуще, выпадение прекратилось. Спасибо команде DARBTUR!»" data-lang-en="&quot;I did a course of 5 PRP therapy sessions. Hair became noticeably thicker, hair loss stopped. Thank you to the DARBTUR team!&quot;">«Делал PRP-терапию курсом из 5 процедур. Волосы стали заметно гуще, выпадение прекратилось. Спасибо команде DARBTUR!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">Р</div>
+                        <div>
+                            <div class="review-name" data-lang-ru="Расул К." data-lang-en="Rasul K.">Расул К.</div>
+                            <div class="review-date" data-lang-ru="Декабрь 2025" data-lang-en="December 2025">Декабрь 2025</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text" data-lang-ru="«Приехал из Москвы специально в Хасавюрт. Уровень клиники и врачей — европейский. Результат превзошёл все ожидания!»" data-lang-en="&quot;I came from Moscow specifically to Khasavyurt. The clinic and doctors' level is European. The result exceeded all expectations!&quot;">«Приехал из Москвы специально в Хасавюрт. Уровень клиники и врачей — европейский. Результат превзошёл все ожидания!»</p>
+                    <div class="review-author">
+                        <div class="review-avatar">А</div>
+                        <div>
+                            <div class="review-name" data-lang-ru="Ахмед М." data-lang-en="Akhmed M.">Ахмед М.</div>
+                            <div class="review-date" data-lang-ru="Октябрь 2025" data-lang-en="October 2025">Октябрь 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="О клинике" data-lang-en="About the Clinic">О клинике</div>
+                <h2 class="section-title" data-lang-ru="Почему выбирают нас" data-lang-en="Why Choose Us">Почему выбирают нас</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <img src="https://image.qwenlm.ai/public_source/36d3a821-b05f-49be-83d3-bf2e739f2d76/19dbe5d0b-db49-41b3-b791-3e40e87d66ad.png" alt="Клиника DARBTUR">
+                </div>
+                <div class="about-text fade-in">
+                    <h3 data-lang-ru="Клиника DARBTUR" data-lang-en="DARBTUR Clinic">Клиника DARBTUR</h3>
+                    <p data-lang-ru="Мы — специализированная клиника по пересадке волос в Дагестане. Наши турецкие врачи имеют опыт более 3000 успешных пересадок. Мы используем современные методы Sapphire FUE и DHI для достижения максимально естественного результата." data-lang-en="We are a specialized hair transplant clinic in Dagestan. Our Turkish doctors have experience of over 3000 successful transplants. We use modern Sapphire FUE and DHI methods to achieve the most natural results.">Мы — специализированная клиника по пересадке волос в Дагестане. Наши турецкие врачи имеют опыт более 3000 успешных пересадок. Мы используем современные методы Sapphire FUE и DHI для достижения максимально естественного результата.</p>
+                    <p data-lang-ru="Бесплатная консультация и индивидуальный подход к каждому пациенту. Мы находимся в Хасавюрте по адресу ул. Акаева 19." data-lang-en="Free consultation and individual approach to each patient. We are located in Khasavyurt at Akaeva St. 19.">Бесплатная консультация и индивидуальный подход к каждому пациенту. Мы находимся в Хасавюрте по адресу ул. Акаева 19.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">3000+</div>
+                            <div class="stat-label" data-lang-ru="Пересадок" data-lang-en="Transplants">Пересадок</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-label" data-lang-ru="Лет опыта" data-lang-en="Years exp.">Лет опыта</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">98%</div>
+                            <div class="stat-label" data-lang-ru="Довольных" data-lang-en="Satisfied">Довольных</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING -->
+        <section class="booking" id="booking">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Запись" data-lang-en="Booking">Запись</div>
+                <h2 class="section-title" data-lang-ru="Забронировать приём" data-lang-en="Book an Appointment">Забронировать приём</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="booking-container fade-in">
+                <div class="booking-services">
+                    <div class="booking-service-btn" data-service="Sapphire FUE">
+                        <div class="svc-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <div class="svc-name">Sapphire FUE</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="DHI Метод">
+                        <div class="svc-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        </div>
+                        <div class="svc-name">DHI Метод</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="PRP-терапия">
+                        <div class="svc-icon">
+                            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+                        </div>
+                        <div class="svc-name">PRP-терапия</div>
+                    </div>
+                    <div class="booking-service-btn" data-service="Консультация">
+                        <div class="svc-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <div class="svc-name" data-lang-ru="Консультация" data-lang-en="Consultation">Консультация</div>
+                    </div>
+                </div>
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-group">
+                        <label data-lang-ru="Имя" data-lang-en="Name">Имя</label>
+                        <input type="text" id="formName" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Номер телефона" data-lang-en="Phone Number">Номер телефона</label>
+                        <input type="tel" id="formPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Услуга" data-lang-en="Service">Услуга</label>
+                        <select id="formService" required>
+                            <option value="" data-lang-ru="Выберите услугу" data-lang-en="Select a service">Выберите услугу</option>
+                            <option value="Sapphire FUE">Sapphire FUE</option>
+                            <option value="DHI Метод">DHI Метод</option>
+                            <option value="PRP-терапия">PRP-терапия</option>
+                            <option value="Консультация" data-lang-ru="Консультация" data-lang-en="Consultation">Консультация</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Желаемая дата" data-lang-en="Preferred Date">Желаемая дата</label>
+                        <input type="date" id="formDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-lang-ru="Пожелания (необязательно)" data-lang-en="Wishes (optional)">Пожелания (необязательно)</label>
+                        <textarea id="formWishes"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-lang-ru="Отправить заявку" data-lang-en="Submit Request">Отправить заявку</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- CONTACTS -->
+        <section class="contacts" id="contacts">
+            <div class="section-header fade-in">
+                <div class="section-label" data-lang-ru="Связаться с нами" data-lang-en="Contact Us">Связаться с нами</div>
+                <h2 class="section-title" data-lang-ru="Контакты" data-lang-en="Contacts">Контакты</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="contacts-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </div>
+                    <h4 data-lang-ru="Адрес" data-lang-en="Address">Адрес</h4>
+                    <p data-lang-ru="Хасавюрт, ул. Акаева 19" data-lang-en="Khasavyurt, Akaeva St. 19">Хасавюрт, ул. Акаева 19</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    </div>
+                    <h4 data-lang-ru="Телефон" data-lang-en="Phone">Телефон</h4>
+                    <p><a href="tel:+79380008855">+7 (938) 000-88-55</a></p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    </div>
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/79380008855" target="_blank" data-lang-ru="Написать в WhatsApp" data-lang-en="Write on WhatsApp">Написать в WhatsApp</a></p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                    </div>
+                    <h4>Telegram</h4>
+                    <p><a href="https://t.me/darbtur_dag" target="_blank" data-lang-ru="Написать в Telegram" data-lang-en="Write on Telegram">Написать в Telegram</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-brand">
+                <div class="footer-brand-icon">A</div>
+                <div class="footer-brand-text">
+                    Website developed by <a href="https://t.me/tilloew1" target="_blank">Anushervon</a>
+                </div>
+            </div>
+            <div class="footer-copy">© 2026 DARBTUR. All rights reserved.</div>
+        </footer>
+
+        <!-- FLOATING BUTTONS -->
+        <div class="floating-buttons">
+            <a href="https://wa.me/79380008855" target="_blank" class="float-btn whatsapp" title="WhatsApp">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="https://t.me/darbtur_dag" target="_blank" class="float-btn telegram" title="Telegram">
+                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+            </a>
+        </div>
+
+        <!-- SUCCESS MODAL -->
+        <div class="success-modal" id="successModal">
+            <div class="success-content">
+                <div class="success-icon">✓</div>
+                <h3 data-lang-ru="Спасибо!" data-lang-en="Thank You!">Спасибо!</h3>
+                <p data-lang-ru="Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время." data-lang-en="Your request has been successfully submitted. We will contact you shortly.">Ваша заявка успешно отправлена. Мы свяжемся с вами в ближайшее время.</p>
+                <button class="success-close" id="successClose" data-lang-ru="Закрыть" data-lang-en="Close">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== INTRO ANIMATION ==========
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 4 + 's';
+            particle.style.animationDuration = (3 + Math.random() * 3) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        setTimeout(() => {
+            const intro = document.getElementById('intro-overlay');
+            intro.style.transition = 'opacity 1s ease, visibility 1s ease';
+            intro.style.opacity = '0';
+            intro.style.visibility = 'hidden';
+            
+            setTimeout(() => {
+                intro.style.display = 'none';
+                document.getElementById('main-site').classList.add('visible');
+            }, 1000);
+        }, 4000);
+
+        // ========== BURGER MENU ==========
+        const burgerMenu = document.getElementById('burgerMenu');
+        const sideMenu = document.getElementById('sideMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+
+        burgerMenu.addEventListener('click', () => {
+            burgerMenu.classList.toggle('active');
+            sideMenu.classList.toggle('open');
+            menuOverlay.classList.toggle('open');
+        });
+
+        menuOverlay.addEventListener('click', () => {
+            burgerMenu.classList.remove('active');
+            sideMenu.classList.remove('open');
+            menuOverlay.classList.remove('open');
+        });
+
+        document.querySelectorAll('.menu-items a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerMenu.classList.remove('active');
+                sideMenu.classList.remove('open');
+                menuOverlay.classList.remove('open');
+            });
+        });
+
+        // ========== NAV SCROLL ==========
+        window.addEventListener('scroll', () => {
+            const navHeader = document.getElementById('navHeader');
+            if (window.scrollY > 100) {
+                navHeader.classList.add('scrolled');
+            } else {
+                navHeader.classList.remove('scrolled');
+            }
+        });
+
+        // ========== LANGUAGE SWITCHER ==========
+        let currentLang = 'ru';
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentLang = btn.dataset.lang;
+                switchLanguage(currentLang);
+            });
+        });
+
+        function switchLanguage(lang) {
+            document.querySelectorAll('[data-lang-ru][data-lang-en]').forEach(el => {
+                const text = el.getAttribute('data-lang-' + lang);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+            document.documentElement.lang = lang;
+        }
+
+        // ========== BOOKING SERVICE SELECTION ==========
+        document.querySelectorAll('.booking-service-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.booking-service-btn').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                document.getElementById('formService').value = btn.dataset.service;
+            });
+        });
+
+        // ========== BOOKING FORM ==========
+        document.getElementById('bookingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('successModal').classList.add('show');
+            e.target.reset();
+            document.querySelectorAll('.booking-service-btn').forEach(b => b.classList.remove('selected'));
+        });
+
+        document.getElementById('successClose').addEventListener('click', () => {
+            document.getElementById('successModal').classList.remove('show');
+        });
+
+        document.getElementById('successModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('successModal')) {
+                document.getElementById('successModal').classList.remove('show');
+            }
+        });
+
+        // ========== SCROLL ANIMATIONS ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
